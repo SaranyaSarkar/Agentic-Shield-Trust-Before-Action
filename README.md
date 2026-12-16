@@ -1,200 +1,102 @@
-# AgentShield: Trust Before Action
+# AgentShield – Trust Before Action
+
+<p align="center">
+  <img src="Overview%20of%20Web%20Application.png" alt="AgentShield Security Command Center" width="100%">
+</p>
 
 **An Open-Source Trust and Permission Intelligence Layer for the Agentic Web**
 
-> As AI agents become more autonomous and interconnected, trust should not be assumed. AgentShield brings transparency, explainable risk assessment, and human oversight to agent interactions.
-
-**Built for the Open Agentic Web Challenge 2026–2027**
-
----
-
 ## Overview
 
-AgentShield is an open-source, browser-based application designed to improve transparency, trust awareness, and user control within the emerging Agentic Web.
+AgentShield is an Angular-based application developed for the Cognizant AI Labs Open Agentic Web Challenge 2026–2027.
 
-As AI agents begin discovering, communicating, and collaborating across independent websites, understanding their capabilities and requested permissions becomes increasingly important.
+As AI agents begin discovering and interacting with other agents across independent websites, users need visibility into agent capabilities, potential risks, and actions that may require their permission.
 
-AgentShield addresses this challenge through an interface for discovering agents, inspecting their declared capabilities, evaluating permission-related risks, reviewing interactions, and viewing activity.
+AgentShield explores a trust and user-control layer that helps users inspect discovered agents, understand their declared capabilities, review risk indicators, and maintain visibility over agent interactions.
 
-The project explores a fundamental principle:
+## Problem We Address
 
-**Agent collaboration should begin with informed trust, not automatic permission.**
+In an emerging Agentic Web ecosystem, agents can communicate and collaborate across different platforms. However, users may not always have a clear understanding of:
 
-## The Problem
+- Which agents are being discovered.
+- What capabilities those agents declare.
+- Whether an action could involve sensitive operations.
+- When human review or approval may be appropriate.
+- How agent-related activity can be monitored.
 
-Traditional websites primarily rely on direct user interactions. The Agentic Web introduces a new model in which autonomous agents can interact across websites and services.
+AgentShield aims to make these interactions more transparent and understandable.
 
-This evolution creates several challenges:
+## Key Features
 
-- **Limited transparency:** Users may not understand what an agent can access or perform.
-- **Unclear permissions:** Agents may request capabilities beyond those necessary for a task.
-- **Trust uncertainty:** Published agent information does not automatically establish trustworthiness.
-- **Reduced user oversight:** Autonomous interactions may occur without meaningful user review.
-- **Limited accountability:** Tracking agent communication and authorization decisions can be difficult.
+- **Security Overview:** A central dashboard displaying agent information, risk indicators, approval requests, and recent activity.
+- **Agent Discovery:** Discover agent-enabled websites through their published `agent-manifest.json`.
+- **Network Inspection:** Retrieve and inspect declared agent network information and capabilities.
+- **Risk Analysis:** Apply preliminary rule-based checks to identify potentially sensitive capabilities.
+- **User Control Center:** Review simulated requests and interact with approval or rejection controls.
+- **Communication Center:** Explore agent communication information and collaboration views.
+- **Agent Collaboration:** View simulated collaboration tasks between agents.
+- **Audit Activity:** Review application activity recorded during the browser session.
 
-AgentShield aims to address these concerns through explainable permission analysis and user-controlled interaction workflows.
+## How It Works
 
-## Our Solution
+AgentShield follows a discovery and review workflow:
 
-AgentShield introduces a trust-aware experience for the Open Agentic Web.
+1. **Discover:** The user enters an agent-enabled website URL and reviews a consent prompt.
+2. **Inspect:** The application retrieves the website's `agent-manifest.json`.
+3. **Analyze:** The declared network information and capabilities are inspected.
+4. **Assess Risk:** Preliminary rule-based checks identify potentially sensitive capabilities.
+5. **Review:** The user can inspect risk indicators and proposed interactions.
+6. **User Control:** Approval and rejection controls demonstrate human review.
+7. **Monitor:** Relevant application activity is displayed in the audit view.
 
-Rather than automatically trusting discovered agents, it provides users with information to evaluate interactions and understand potential risks before authorizing sensitive actions.
-
-### Core Features
-
-| Feature | Description |
-|---|---|
-| Security Command Center | Centralized overview of discovered agents, risk levels, and activity |
-| Agent Discovery | Discover compatible agent-enabled websites and inspect published capabilities |
-| Risk Analysis | Evaluate permission-related risks using preliminary explainable rules |
-| Communication Center | Provide visibility into agent communication workflows |
-| Agent Collaboration | Organize and display agent collaboration tasks |
-| User Control Center | Review proposed actions through approval and rejection controls |
-| Audit Activity | Display application activity for review |
-
-## How AgentShield Works
-
-The intended trust workflow follows six stages:
-
-**1. Discover**
-
-A user provides the URL of a compatible agent-enabled website.
-
-**2. Inspect**
-
-AgentShield retrieves the published agent manifest and inspects its network information.
-
-**3. Analyze**
-
-Declared capabilities and potential permission-related risks are evaluated.
-
-**4. Explain**
-
-AgentShield presents understandable risk indicators to help users review identified concerns.
-
-**5. Authorize**
-
-The user reviews proposed actions and interacts with approval or rejection controls.
-
-**6. Monitor**
-
-Relevant application activity is displayed for review.
-
-### Example Use Case
-
-Consider a travel assistant that needs information from another website.
-
-AgentShield can help the user inspect the external agent's declared capabilities and identify potentially sensitive actions.
-
-If an interaction involves sensitive information or a high-impact operation, the risk analysis can highlight it for additional review.
-
-The user can then make an informed decision about the proposed interaction.
-
-**AgentShield provides preliminary risk indicators, not guarantees that an agent is secure or malicious.**
+The current implementation includes agent discovery, manifest retrieval, network inspection, and preliminary risk analysis. Communication, collaboration, approval records, and audit activity use local demonstration data. Enforced authorization of external actions and complete agent-to-agent execution are future development areas.
 
 ## Technology Stack
 
 | Technology | Purpose |
 |---|---|
-| Angular 21.2.33 | Frontend application |
-| TypeScript | Application logic and risk analysis |
-| HTML5 | Interface structure |
-| CSS3 | Responsive user interface |
+| Angular 21 | Frontend application |
+| TypeScript | Application logic |
+| HTML5 | Application structure |
+| CSS3 | Styling and responsive layout |
 | Angular Signals | Reactive state management |
-| JSON | Agent manifests and network information |
-| Git & GitHub | Version control and open-source distribution |
+| JSON | Agent manifest and network data |
+| Node.js | Development environment |
+| npm | Package management |
 
 ## Open Agentic Web Integration
 
-AgentShield is being developed in the context of the Open Agentic Web initiative by Cognizant AI Labs.
+AgentShield is developed in the context of the Cognizant AI Labs Open Agentic Web initiative.
 
-The project explores the following architectural areas:
+The project explores important Agentic Web concepts:
 
 - Agent discovery through published manifests.
-- Inspection of agent network definitions.
-- Browser-based agent interaction.
-- Communication and collaboration across independent agent networks.
-- User oversight of permission-sensitive operations.
+- Inspection of agent networks and declared capabilities.
+- Interaction between independent agent-enabled websites.
+- Risk awareness and user oversight.
+- Human involvement before potentially sensitive actions.
 
-The objective is to integrate a trust and permission-awareness layer into an interoperable agent ecosystem.
+The application has been tested against reference agentic website examples from the official Open Agentic Web repository.
 
-**Official project:** [Cognizant AI Labs – Agentic Web](https://github.com/cognizant-ai-labs/agentic-web)
+**Official Repository:**  
+https://github.com/cognizant-ai-labs/agentic-web
 
-## Testing and Validation
+## Testing
 
-Development includes testing against compatible agent-enabled website examples.
+### Reference Test Website: Tidewhistle Guesthouse
 
-### Reference Test Website
+Tidewhistle Guesthouse, an agent-enabled website example from the Cognizant AI Labs Open Agentic Web repository, was used as an external reference test website.
 
-**Tidewhistle Guesthouse**
+Testing covered:
 
-Tidewhistle Guesthouse was used as an external reference website to evaluate AgentShield's discovery and inspection functionality.
-
-It is a separate test website, not part of AgentShield's original implementation or the primary hackathon submission.
-
-The project being developed and submitted is **AgentShield: Trust Before Action**.
-
-### Key Test Scenarios
-
-- Website URL validation.
-- Agent manifest retrieval.
-- Agent network inspection.
-- Preliminary permission-risk classification.
-- Approval and rejection interface workflows.
-- Activity visibility.
-- Network and CORS error handling.
-- Browser runtime integration (pending end-to-end implementation).
-
-## Design Principles
-
-**Transparency First**
-
-Make agent capabilities and permission requests understandable.
-
-**Explainability Over Black-Box Scores**
-
-Provide reasons for risk classifications instead of unexplained trust ratings.
-
-**Human Control**
-
-Keep users involved in decisions involving sensitive operations.
-
-**Open Interoperability**
-
-Build around open web technologies and published agent specifications.
-
-**Security by Design**
-
-Treat externally retrieved agent metadata as untrusted until appropriately validated.
-
-## Current Implementation Status
-
-The current version includes:
-
-- Angular application foundation and navigation.
-- Consent-oriented agent discovery.
+- Website discovery.
 - Agent manifest retrieval.
 - Network information inspection.
-- Preliminary rule-based risk categorization.
-- User control interface.
-- Communication and collaboration views.
-- Local activity display.
+- Front agent and network agent identification.
+- Declared capability inspection.
+- Preliminary risk analysis.
 
-Some workflows currently use local demonstration data. Communication, collaboration, approval controls, and audit activity are not yet connected to an end-to-end external agent execution and authorization system.
-
-The risk analysis is preliminary and should not be treated as a security certification.
-
-## Future Enhancements
-
-- Formal manifest and network schema validation.
-- Integration with a browser-based agent runtime.
-- Real agent-to-agent communication.
-- Actual agent collaboration and delegation.
-- Enforced user authorization before external actions.
-- Persistent and verifiable audit records.
-- Stronger agent identity verification.
-- Context-aware permission evaluation.
-- End-to-end interoperability and security testing.
+The Tidewhistle Guesthouse reference website was served locally during testing and is separate from the AgentShield application.
 
 ## Getting Started
 
@@ -202,9 +104,56 @@ The risk analysis is preliminary and should not be treated as a security certifi
 
 - Node.js
 - npm
-- Angular CLI 21.2.33
+- Git
 
-### Clone the Repository
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/SaranyaSarkar/Agentic-Shield-Trust-Before-Action.git
+```
+
+### 2. Navigate to the Project
+
+```bash
+cd Agentic-Shield-Trust-Before-Action
+```
+
+### 3. Install Dependencies
+
+```bash
+npm ci
+```
+
+### 4. Start the Development Server
+
+```bash
+npx ng serve
+```
+
+Open the application in your browser:
+
+http://localhost:4200/
+
+### 5. Build the Application
+
+```bash
+npx ng build
+```
+
+## Project Links
+
+- **GitHub Repository:** https://github.com/SaranyaSarkar/Agentic-Shield-Trust-Before-Action
+- **Official Open Agentic Web Repository:** https://github.com/cognizant-ai-labs/agentic-web
+- **Live Demo:** To be added after deployment.
+- **Local Development:** http://localhost:4200/
+
+## Developer
+
+**S J Saranya**
+
+Individual Participant  
+Cognizant AI Labs Open Agentic Web Challenge 2026–2027
+
+---
+
+**AgentShield – Trust Before Action.**
